@@ -1,72 +1,152 @@
 "use client";
 
-import { Maximize2, Play, Volume2, Monitor, ChevronDown } from "lucide-react";
+import { useRef, useState, useCallback, type RefObject } from "react";
+import {
+  Maximize2,
+  Monitor,
+  ChevronDown,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
 
-export default function CompositionViewer() {
+type CompositionViewerProps = {
+  videoSrc: string;
+  headerRef: RefObject<HTMLDivElement | null>;
+  footerRef: RefObject<HTMLDivElement | null>;
+};
+
+export default function CompositionViewer({
+  videoSrc,
+  headerRef,
+  footerRef,
+}: CompositionViewerProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const nextMuted = !video.muted;
+    video.muted = nextMuted;
+    setMuted(nextMuted);
+
+    if (video.paused) {
+      video.play().catch(() => {});
+    }
+  }, []);
+
+  const openFullscreen = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    } else {
+      video.requestFullscreen?.().catch(() => {});
+    }
+  }, []);
+
   return (
-    <main className="flex min-w-0 flex-1 flex-col bg-[#0c0c11]">
-      {/* Viewer toolbar */}
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/10 px-3">
-        <div className="flex items-center gap-2">
-          <Monitor size={13} className="text-purple-400" />
-          <span className="text-[10px] text-white/65">
+    <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-[#0b0b10]">
+      {/* ── Composition Header ── */}
+      <div
+        ref={headerRef}
+        className="flex h-0 shrink-0 items-center justify-between overflow-hidden border-b border-white/[0.06] px-3"
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          <Monitor size={12} className="shrink-0 text-white/30" />
+
+          <span className="truncate text-[10px] tracking-wide text-white/50">
             Composition: Main_Showreel
           </span>
-          <ChevronDown size={12} className="text-white/30" />
+
+          <ChevronDown size={11} className="shrink-0 text-white/20" />
         </div>
 
-        <div className="flex items-center gap-3 text-white/35">
-          <span className="hidden text-[9px] sm:inline">FIT: 50%</span>
-          <Volume2 size={13} />
-          <Maximize2 size={13} />
-        </div>
-      </div>
+        <div className="flex shrink-0 items-center gap-3 text-white/30">
+          <span className="hidden text-[9px] tracking-wider sm:inline">
+            FIT: 50%
+          </span>
 
-      {/* Composition area */}
-      <div className="flex min-h-[300px] flex-1 items-center justify-center p-0">
-        {" "}
-        <div className="cinematic-screen relative h-full min-h-[300px] w-full overflow-hidden rounded-lg border border-white/10 bg-[#17131e] shadow-2xl shadow-black/50">
-          {/* Cinematic placeholder background */}
-          <div className="cinematic-screen-base absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(139,92,246,0.35),transparent_50%),linear-gradient(125deg,#17131e_0%,#09090d_55%,#24130f_100%)]" />
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={muted ? "Unmute showreel" : "Mute showreel"}
+            aria-pressed={!muted}
+            title={muted ? "Sound on" : "Sound off"}
+            className="transition-colors duration-200 hover:text-white/60"
+          >
+            {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+          </button>
 
-          <div className="absolute -right-10 top-0 h-full w-1/2 skew-x-[-15deg] bg-gradient-to-l from-orange-500/10 to-transparent" />
-
-          <div className="cinematic-screen-content absolute inset-0 z-10 flex flex-col items-center justify-center px-4 text-center">
-            <div className="cinematic-play-button mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/5 backdrop-blur-sm">
-              <Play size={20} fill="white" className="ml-1 text-white" />
-            </div>
-
-            <span className="mb-2 text-[9px] uppercase tracking-[0.35em] text-purple-300">
-              Showreel Preview
-            </span>
-
-            <h2 className="font-heading text-xl font-semibold tracking-tight text-white sm:text-3xl lg:text-5xl">
-              Cinematic
-              <span className="text-purple-400"> Real Estate</span>
-            </h2>
-
-            <p className="mt-3 max-w-sm text-[10px] leading-relaxed text-white/45 sm:text-xs">
-              A visual preview will appear here once the showreel footage is
-              added.
-            </p>
-
-            <span className="mt-6 rounded-full border border-orange-400/30 bg-orange-400/10 px-3 py-1 text-[8px] uppercase tracking-[0.2em] text-orange-300">
-              Video placeholder
-            </span>
-          </div>
-
-          <div className="absolute bottom-3 left-3 text-[9px] tracking-wider text-white/35">
-            1920 × 1080 · 16:9
-          </div>
-
-          <div className="absolute bottom-3 right-3 text-[9px] text-white/35">
-            PREVIEW
-          </div>
+          <button
+            type="button"
+            onClick={openFullscreen}
+            aria-label="View showreel fullscreen"
+            title="Fullscreen"
+            className="transition-colors duration-200 hover:text-white/60"
+          >
+            <Maximize2 size={12} />
+          </button>
         </div>
       </div>
 
-      {/* Viewer footer */}
-      <div className="flex h-8 shrink-0 items-center justify-between border-t border-white/10 px-3 text-[9px] text-white/35">
+      {/* ── Showreel Player ── */}
+      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-black">
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          controls={false}
+          className="h-full w-full object-contain"
+        />
+
+        {/* Soft vignette — avoids heavy overlays on the showreel */}
+        <div
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-black/[0.06]"
+          aria-hidden="true"
+        />
+
+        {/* Sound control — compact, stays out of the way */}
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={
+            muted ? "Turn showreel sound on" : "Turn showreel sound off"
+          }
+          aria-pressed={!muted}
+          className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full border border-white/[0.12] bg-black/50 px-3.5 py-2 text-[10px] font-medium tracking-[0.1em] text-white/70 transition-all duration-250 hover:border-white/[0.22] hover:text-white/90"
+        >
+          {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
+          <span>{muted ? "Sound Off" : "Sound On"}</span>
+        </button>
+
+        {/* Video metadata — quiet, informational */}
+        <div
+          className="pointer-events-none absolute bottom-3.5 left-4 z-10 text-[9px] tracking-[0.08em] text-white/25"
+          aria-hidden="true"
+        >
+          1920 × 1080 · 16:9
+        </div>
+
+        <div
+          className="pointer-events-none absolute bottom-3.5 right-4 z-10 text-[9px] tracking-[0.08em] text-white/25"
+          aria-hidden="true"
+        >
+          LIVE PREVIEW
+        </div>
+      </div>
+
+      {/* ── Composition Footer ── */}
+      <div
+        ref={footerRef}
+        className="flex h-0 shrink-0 items-center justify-between overflow-hidden border-t border-white/[0.06] px-3 text-[9px] tracking-wide text-white/25"
+      >
         <span>Active Camera: Main Composition</span>
         <span>Full Resolution</span>
       </div>

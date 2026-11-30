@@ -247,80 +247,8 @@ export default function AboutSection() {
           </div>
         </div>
 
-        {/* Creative philosophy */}
-        <div className="mt-32 border-t border-white/10 pt-12 sm:mt-40">
-          <motion.div
-            variants={reveal}
-            initial={reducedMotion ? false : "hidden"}
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.3 }}
-            className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"
-          >
-            <div>
-              <p className="mb-4 text-[10px] font-semibold tracking-[0.28em] text-orange-300">
-                WHAT GUIDES MY WORK
-              </p>
-              <h3 className="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl">
-                My Creative Philosophy
-              </h3>
-            </div>
 
-            <p className="max-w-sm text-sm leading-7 text-white/40">
-              A thoughtful approach to every frame, every transition, and
-              every story.
-            </p>
-          </motion.div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {principles.map((principle, index) => {
-              const Icon = principle.icon;
-
-              return (
-                <motion.div
-                  key={principle.number}
-                  initial={
-                    reducedMotion
-                      ? false
-                      : { opacity: 0, y: 40 }
-                  }
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.75,
-                    delay: reducedMotion ? 0 : index * 0.14,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  whileHover={
-                    reducedMotion ? undefined : { y: -7 }
-                  }
-                  className="group relative overflow-hidden border border-white/[0.08] bg-white/[0.02] p-7 transition-colors duration-500 hover:border-purple-300/25 hover:bg-white/[0.035] sm:p-8"
-                >
-                  <div className="mb-12 flex items-center justify-between">
-                    <span className="text-[10px] tracking-[0.2em] text-white/30">
-                      {principle.number} / 03
-                    </span>
-
-                    <Icon
-                      size={21}
-                      strokeWidth={1.4}
-                      className="text-purple-300/70 transition-colors duration-300 group-hover:text-orange-300"
-                    />
-                  </div>
-
-                  <h4 className="text-xl font-medium tracking-tight text-white">
-                    {principle.title}
-                  </h4>
-
-                  <p className="mt-4 text-sm leading-7 text-white/40">
-                    {principle.description}
-                  </p>
-
-                  <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-gradient-to-r from-purple-400 to-orange-400 transition-all duration-700 group-hover:w-full" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
+       
       </div>
     </section>
   );

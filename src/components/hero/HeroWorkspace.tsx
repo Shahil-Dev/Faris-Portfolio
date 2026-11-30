@@ -1,5 +1,8 @@
-
 "use client";
+
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import CompositionViewer from "./CompositionViewer";
 import EditingToolbar from "./EditingToolbar";
@@ -8,45 +11,322 @@ import Timeline from "./Timeline";
 import TransformPanel from "./TransformPanel";
 import WorkspaceMenu from "./WorkspaceMenu";
 
+gsap.registerPlugin(ScrollTrigger);
 
+const SHOWREEL_SRC = "/media/showreel/showreel.mp4";
 
 export default function HeroWorkspace() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  const menuRef = useRef<HTMLDivElement>(null);
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  const projectRef = useRef<HTMLDivElement>(null);
+  const transformRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+
+  const viewerHeaderRef = useRef<HTMLDivElement>(null);
+  const viewerFooterRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    const frame = frameRef.current;
+
+    const menu = menuRef.current;
+    const toolbar = toolbarRef.current;
+    const project = projectRef.current;
+    const transform = transformRef.current;
+    const timeline = timelineRef.current;
+    const footer = footerRef.current;
+
+    const viewerHeader = viewerHeaderRef.current;
+    const viewerFooter = viewerFooterRef.current;
+
+    if (
+      !section ||
+      !stage ||
+      !frame ||
+      !menu ||
+      !toolbar ||
+      !project ||
+      !transform ||
+      !timeline ||
+      !footer ||
+      !viewerHeader ||
+      !viewerFooter
+    ) {
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        desktop: "(min-width: 1024px)",
+        tablet: "(min-width: 640px) and (max-width: 1023px)",
+        mobile: "(max-width: 639px)",
+        reduceMotion: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const conditions = context.conditions as {
+          desktop: boolean;
+          tablet: boolean;
+          mobile: boolean;
+          reduceMotion: boolean;
+        };
+
+        const { desktop, tablet, mobile, reduceMotion } = conditions;
+
+        const panelWidths = desktop
+          ? { toolbar: 48, project: 270, transform: 230 }
+          : tablet
+            ? { toolbar: 42, project: 190, transform: 0 }
+            : { toolbar: 0, project: 0, transform: 0 };
+
+        const timelineHeight = mobile ? 92 : tablet ? 112 : 150;
+        const menuHeight = mobile ? 42 : 48;
+        const stagePadding = desktop ? 20 : tablet ? 12 : 6;
+
+        const elements = [
+          menu,
+          toolbar,
+          project,
+          transform,
+          timeline,
+          footer,
+          viewerHeader,
+          viewerFooter,
+        ];
+
+        // ── Reduced Motion: skip to final state ──
+        if (reduceMotion) {
+          gsap.set(stage, { padding: stagePadding });
+          gsap.set(frame, {
+            borderRadius: 10,
+            borderColor: "rgba(255,255,255,0.08)",
+          });
+
+          gsap.set(menu, { height: menuHeight, autoAlpha: 1 });
+          gsap.set(toolbar, {
+            width: panelWidths.toolbar,
+            autoAlpha: panelWidths.toolbar ? 1 : 0,
+          });
+          gsap.set(project, {
+            width: panelWidths.project,
+            autoAlpha: panelWidths.project ? 1 : 0,
+          });
+          gsap.set(transform, {
+            width: panelWidths.transform,
+            autoAlpha: panelWidths.transform ? 1 : 0,
+          });
+          gsap.set(timeline, { height: timelineHeight, autoAlpha: 1 });
+          gsap.set(footer, { autoAlpha: 1 });
+          gsap.set(viewerHeader, { height: 40, autoAlpha: 1 });
+          gsap.set(viewerFooter, { height: 32, autoAlpha: 1 });
+
+          return;
+        }
+
+        // ── Initial state: fullscreen showreel ──
+        gsap.set(stage, { padding: 0 });
+        gsap.set(frame, {
+          borderRadius: 0,
+          borderColor: "rgba(255,255,255,0)",
+        });
+
+        gsap.set(menu, { height: 0, autoAlpha: 0 });
+        gsap.set(toolbar, { width: 0, autoAlpha: 0 });
+        gsap.set(project, { width: 0, autoAlpha: 0 });
+        gsap.set(transform, { width: 0, autoAlpha: 0 });
+        gsap.set(timeline, { height: 0, autoAlpha: 0 });
+        gsap.set(footer, { autoAlpha: 0 });
+        gsap.set(viewerHeader, { height: 0, autoAlpha: 0 });
+        gsap.set(viewerFooter, { height: 0, autoAlpha: 0 });
+
+        // ── Scroll-driven reveal ──
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.inOut" },
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 1.2,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Stage padding — the workspace lifts off the edges
+        tl.to(stage, { padding: stagePadding, duration: 1 }, 0);
+
+        // Frame border radius and border reveal
+        tl.to(
+          frame,
+          {
+            borderRadius: 10,
+            borderColor: "rgba(255,255,255,0.08)",
+            duration: 0.85,
+          },
+          0.06
+        );
+
+        // Menu bar slides down
+        tl.to(
+          menu,
+          { height: menuHeight, autoAlpha: 1, duration: 0.6 },
+          0.14
+        );
+
+        // Side panels emerge
+        if (panelWidths.toolbar > 0) {
+          tl.to(
+            toolbar,
+            {
+              width: panelWidths.toolbar,
+              autoAlpha: 1,
+              duration: 0.7,
+            },
+            0.2
+          );
+        }
+
+        if (panelWidths.project > 0) {
+          tl.to(
+            project,
+            {
+              width: panelWidths.project,
+              autoAlpha: 1,
+              duration: 0.75,
+            },
+            0.24
+          );
+        }
+
+        if (panelWidths.transform > 0) {
+          tl.to(
+            transform,
+            {
+              width: panelWidths.transform,
+              autoAlpha: 1,
+              duration: 0.75,
+            },
+            0.24
+          );
+        }
+
+        // Viewer header & footer controls
+        tl.to(
+          viewerHeader,
+          { height: 40, autoAlpha: 1, duration: 0.5 },
+          0.3
+        );
+
+        tl.to(
+          viewerFooter,
+          { height: 32, autoAlpha: 1, duration: 0.5 },
+          0.3
+        );
+
+        // Bottom timeline
+        tl.to(
+          timeline,
+          { height: timelineHeight, autoAlpha: 1, duration: 0.75 },
+          0.4
+        );
+
+        // Workspace footer text
+        tl.to(footer, { autoAlpha: 1, duration: 0.5 }, 0.55);
+
+        return () => {
+          tl.scrollTrigger?.kill();
+          tl.kill();
+          elements.forEach((el) => gsap.set(el, { clearProps: "all" }));
+          gsap.set(stage, { clearProps: "padding" });
+          gsap.set(frame, { clearProps: "borderRadius,borderColor" });
+        };
+      }
+    );
+
+    return () => {
+      mm.revert();
+    };
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="cinematic-workspace relative min-h-screen overflow-hidden bg-[#09090d] p-2 text-white sm:p-4 lg:p-6"
+      className="relative h-[220vh] bg-[#09090d]"
     >
-      {/* Ambient background */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-purple-700/10 blur-[140px]" />
-        <div className="absolute -right-40 bottom-0 h-[450px] w-[450px] rounded-full bg-orange-500/5 blur-[140px]" />
-      </div>
-
-      <div className="cinematic-frame relative mx-auto flex min-h-[calc(100vh-32px)] max-w-[1800px] flex-col overflow-hidden rounded-xl border border-white/10 bg-[#111116] shadow-2xl shadow-black/40">
-        
-        <WorkspaceMenu />
-
-        <div className="flex min-h-0 flex-1">
-          {/* Left toolbar */}
-          <EditingToolbar />
-
-          {/* Project assets */}
-          <ProjectPanel />
-
-          {/* Main composition */}
-          <CompositionViewer />
-
-          {/* Right controls */}
-          <TransformPanel />
+      <div
+        ref={stageRef}
+        className="sticky top-0 flex h-[100svh] w-full flex-col overflow-hidden bg-[#09090d]"
+      >
+        {/* Ambient lighting — subtle, warm-biased depth cues */}
+        <div
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+          aria-hidden="true"
+        >
+          <div className="absolute -left-32 top-0 h-[480px] w-[480px] rounded-full bg-purple-900/[0.06] blur-[180px]" />
+          <div className="absolute -right-32 bottom-0 h-[420px] w-[420px] rounded-full bg-orange-900/[0.03] blur-[180px]" />
         </div>
 
-        {/* Bottom timeline */}
-        <Timeline />
-      </div>
+        {/* Editor frame */}
+        <div
+          ref={frameRef}
+          className="relative mx-auto flex min-h-0 w-full max-w-[1800px] flex-1 flex-col overflow-hidden border border-transparent bg-[#101014] shadow-2xl shadow-black/50"
+        >
+          {/* Application menu */}
+          <div ref={menuRef} className="shrink-0 overflow-hidden">
+            <WorkspaceMenu />
+          </div>
 
-      <div className="relative mx-auto mt-3 flex max-w-[1800px] items-center justify-between px-1 text-[10px] uppercase tracking-[0.2em] text-white/30">
-        <span>Creative Workspace</span>
-        <span>Real Estate Film Production</span>
+          {/* Editor workspace */}
+          <div className="flex min-h-0 flex-1 overflow-hidden">
+            <div
+              ref={toolbarRef}
+              className="hidden h-full shrink-0 overflow-hidden lg:flex"
+            >
+              <EditingToolbar />
+            </div>
+
+            <div
+              ref={projectRef}
+              className="hidden h-full shrink-0 overflow-hidden lg:flex"
+            >
+              <ProjectPanel />
+            </div>
+
+            <CompositionViewer
+              videoSrc={SHOWREEL_SRC}
+              headerRef={viewerHeaderRef}
+              footerRef={viewerFooterRef}
+            />
+
+            <div
+              ref={transformRef}
+              className="hidden h-full shrink-0 overflow-hidden lg:flex"
+            >
+              <TransformPanel />
+            </div>
+          </div>
+
+          {/* Timeline */}
+          <div ref={timelineRef} className="shrink-0 overflow-hidden">
+            <Timeline />
+          </div>
+        </div>
+
+        {/* Workspace footer */}
+        <div
+          ref={footerRef}
+          className="relative mx-auto flex w-full max-w-[1800px] shrink-0 items-center justify-between overflow-hidden px-1.5 pt-3 text-[10px] tracking-[0.15em] text-white/20"
+        >
+          <span>Creative Workspace</span>
+          <span>Real Estate Film Production</span>
+        </div>
       </div>
     </section>
   );
