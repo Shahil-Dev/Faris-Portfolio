@@ -1,0 +1,356 @@
+"use client";
+
+import {
+  motion,
+  useReducedMotion,
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type Variants,
+} from "motion/react";
+import { Play } from "lucide-react";
+import { useRef } from "react";
+
+const shortFilms = [
+  {
+
+    gradient: "from-[#6d3c8c] via-[#382044] to-[#15121c]",
+
+  },
+  {
+
+    gradient: "from-[#9b542c] via-[#512b27] to-[#191218]",
+
+  },
+  {
+
+    gradient: "from-[#354d72] via-[#202c45] to-[#11131d]",
+
+  },
+  {
+
+    gradient: "from-[#66513a] via-[#3b3029] to-[#17131a]",
+
+  },
+];
+
+/* Shared easing — long expo-out. One curve, everywhere. */
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/* Parent orchestrates the entrance; children inherit. This creates one
+   breathing ensemble instead of four cards each on their own clock. */
+const gridVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+/* Opacity + transform only — no filter:blur (that's the #1 AI-motion tell
+   and it forces raster re-generation across four cards). */
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 56, scale: 0.96 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.9, ease: EASE },
+  },
+};
+
+/* One shared ambient float. Same curve, same distance — only the duration
+   differs slightly, so the four cards feel related, not random. */
+const floatVariants = (index: number): Variants => ({
+  animate: {
+    y: [0, -6, 0],
+    transition: {
+      duration: 6.5 + index * 0.4,
+      repeat: Infinity,
+      ease: "easeInOut",
+      delay: index * 0.25,
+    },
+  },
+});
+
+function FilmCard({
+  film,
+  index,
+  reducedMotion,
+}: {
+  film: (typeof shortFilms)[number];
+  index: number;
+  reducedMotion: boolean;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springX = useSpring(mouseY, {
+    stiffness: 180,
+    damping: 24,
+    mass: 0.5,
+  });
+  const springY = useSpring(mouseX, {
+    stiffness: 180,
+    damping: 24,
+    mass: 0.5,
+  });
+
+  // Tilt reduced from 7° → 5°: 7° felt toy-like, 5° reads as "responsive
+  // surface" not "3D gimmick."
+  const rotateX = useTransform(springX, [-0.5, 0.5], [5, -5]);
+  const rotateY = useTransform(springY, [-0.5, 0.5], [-5, 5]);
+
+  function handleMouseMove(event: React.MouseEvent<HTMLDivElement>) {
+    if (reducedMotion || !cardRef.current) return;
+    // Skip on touch: pointer tilt on a coarse pointer just fights the tap.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleMouseLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
+
+  const tiltStyle = reducedMotion
+    ? undefined
+    : { rotateX, rotateY, transformPerspective: 1000 };
+
+  return (
+    <motion.article
+      variants={cardVariants}
+      className="group/card min-w-0 text-center"
+    >
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="relative mx-auto w-full max-w-[330px]"
+      >
+        {/* Tilt wrapper — style only applied when tilt is active, so no
+            unnecessary stacking context on reduced-motion / touch. */}
+        <motion.div
+          style={tiltStyle}
+          animate={reducedMotion ? undefined : floatVariants(index).animate}
+          className="relative"
+        >
+          <div
+            className={`relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden rounded-[18px] border border-white/10 bg-gradient-to-br ${film.gradient} shadow-[0_2px_8px_rgba(0,0,0,0.25),0_24px_60px_-12px_rgba(0,0,0,0.55)] transition-[border-color,box-shadow] duration-500 group-hover/card:border-white/25 group-hover/card:shadow-[0_2px_8px_rgba(0,0,0,0.3),0_32px_80px_-12px_rgba(0,0,0,0.7)]`}
+          >
+            {/* Single, calm atmosphere — scale + opacity only. No rotation
+                (rotating a blurred blob forces continuous re-rasterization). */}
+            <motion.div
+              aria-hidden="true"
+              animate={
+                reducedMotion
+                  ? undefined
+                  : {
+                      scale: [1, 1.15, 1],
+                      opacity: [0.18, 0.32, 0.18],
+                    }
+              }
+              transition={{
+                duration: 9 + index * 1.5,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+              className="pointer-events-none absolute -right-1/4 top-[12%] h-[65%] w-[85%] rounded-full blur-3xl"
+              style={{ backgroundColor: film.accent }}
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,255,255,0.12),transparent_55%)]"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-black/20"
+            />
+
+            {/* Scene label — no floating blueprint competing with the play
+                button. Just the tiny editorial caption + rule. */}
+            <div className="absolute left-4 right-4 top-[46%] z-10 flex -translate-y-1/2 flex-col items-center text-center">
+              <p
+                aria-hidden="true"
+                className="text-[10px] font-semibold uppercase tracking-[0.2em]"
+                style={{ color: film.accent }}
+              >
+                {film.scene}
+              </p>
+              <motion.div
+                aria-hidden="true"
+                initial={reducedMotion ? false : { scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true }}
+                transition={{
+                  duration: 0.8,
+                  delay: 0.55 + index * 0.1,
+                  ease: EASE,
+                }}
+                className="mt-3 h-px w-9 origin-left bg-white/50"
+              />
+            </div>
+
+            {/* Play — real button. Focus ring, hover ring, tap, no infinite
+                loop. The halo only blooms on hover/focus, not forever. */}
+            <div className="absolute inset-0 z-10 flex items-center justify-center">
+              <button
+                type="button"
+                aria-label={`Play short film: ${film.title}`}
+                className="group/play relative flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-[0_0_30px_rgba(255,255,255,0.1)] backdrop-blur-md transition-[transform,background-color,border-color,color] duration-500 hover:scale-[1.12] hover:border-white hover:bg-white hover:text-[#0a090d] focus-visible:scale-[1.12] focus-visible:border-white focus-visible:bg-white focus-visible:text-[#0a090d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a090d] active:scale-95 motion-reduce:transition-none motion-reduce:transform-none ease-[cubic-bezier(0.22,1,0.36,1)]"
+              >
+                <Play
+                  size={18}
+                  fill="currentColor"
+                  className="ml-0.5"
+                  aria-hidden="true"
+                />
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-full border border-white/30 opacity-0 transition-[transform,opacity] duration-700 group-hover/play:scale-150 group-hover/play:opacity-100 group-focus-visible/play:scale-150 group-focus-visible/play:opacity-100 motion-reduce:hidden ease-[cubic-bezier(0.22,1,0.36,1)]"
+                />
+              </button>
+            </div>
+
+            {/* Light sweep — hover only, never loops, hidden under reduced
+                motion. */}
+            {!reducedMotion && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-1/3 z-20 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent opacity-0 transition-[transform,opacity] duration-700 group-hover/card:translate-x-[450%] group-hover/card:opacity-100 motion-reduce:hidden ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+            )}
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Card information */}
+      <div className="mx-auto mt-6 flex max-w-[330px] flex-col items-center text-center">
+        <h3 className="text-[18px] font-medium leading-snug tracking-[-0.015em] text-white transition-colors duration-300 group-hover/card:text-purple-200">
+          {film.title}
+        </h3>
+        <p className="mt-3 text-[13px] leading-[1.8] text-white/55">
+          {film.description}
+        </p>
+      </div>
+    </motion.article>
+  );
+}
+
+export default function ShortFormSection() {
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
+  return (
+    <section
+      id="short-form"
+      aria-labelledby="short-form-heading"
+      className="relative isolate overflow-hidden bg-[#0a090d] px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
+    >
+      {/* Ambient lights — calmer, warmer accent, slightly cheaper blur */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: [0, 80, -25, 0],
+                  y: [0, 45, -30, 0],
+                  scale: [1, 1.18, 0.92, 1],
+                }
+          }
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/[0.09] blur-[120px]"
+        />
+        <motion.div
+          animate={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  x: [0, -65, 25, 0],
+                  y: [0, -45, 30, 0],
+                  scale: [1, 0.9, 1.15, 1],
+                }
+          }
+          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[120px]"
+        />
+      </div>
+
+      <div className="mx-auto max-w-[1400px]">
+        {/* Section heading */}
+        <motion.div
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.3 }}
+          variants={{
+            hidden: {},
+            visible: { transition: { staggerChildren: 0.15 } },
+          }}
+          className="mb-14 flex flex-col items-center text-center md:mb-20"
+        >
+          <motion.h2
+            id="short-form-heading"
+            variants={{
+              hidden: { opacity: 0, y: 40 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.85, ease: EASE },
+              },
+            }}
+            className="text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
+          >
+            Short-form{" "}
+           
+
+            <span className="text-purple-400"> Stories.</span>
+          </motion.h2>
+
+          <motion.p
+            variants={{
+              hidden: { opacity: 0, y: 16 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.7, ease: EASE },
+              },
+            }}
+            className="mx-auto mt-5 max-w-lg text-sm leading-7 text-white/50 sm:text-base"
+          >
+            Cinematic short-form videos for modern real estate siyam nesha kore.
+          </motion.p>
+        </motion.div>
+
+        {/* Video cards — one orchestrated entrance across the whole grid */}
+        <motion.div
+          initial={shouldReduceMotion ? false : "hidden"}
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          variants={gridVariants}
+          className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-10"
+        >
+          {shortFilms.map((film, index) => (
+            <FilmCard
+              key={film.number}
+              film={film}
+              index={index}
+              reducedMotion={shouldReduceMotion}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
