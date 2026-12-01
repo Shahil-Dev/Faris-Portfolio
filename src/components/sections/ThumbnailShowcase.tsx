@@ -1,74 +1,93 @@
+
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "motion/react";
-import FlexCarousel from "./FlexCarousel";
+import { motion, useReducedMotion } from "motion/react";
+import CircularCarousel from "./CircularCarousel";
 
 const thumbnailItems = [
   {
-    src: "media/thumbnails/thumbnail-01.jpg",
-    alt: "Real estate thumbnail design 01",
-    title: "Property Showcase 01",
+    src: "/media/thumbnails/thumbnail-01.jpg",
+    alt: "Real estate video thumbnail design 01",
+    title: "Thumbnail 01",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-02.jpg",
-    alt: "Real estate thumbnail design 02",
-    title: "Property Showcase 02",
+    src: "/media/thumbnails/thumbnail-02.jpg",
+    alt: "Real estate video thumbnail design 02",
+    title: "Thumbnail 02",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-03.jpg",
-    alt: "Real estate thumbnail design 03",
-    title: "Property Showcase 03",
+    src: "/media/thumbnails/thumbnail-03.jpg",
+    alt: "Real estate video thumbnail design 03",
+    title: "Thumbnail 03",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-04.jpg",
-    alt: "Real estate thumbnail design 04",
-    title: "Property Showcase 04",
+    src: "/media/thumbnails/thumbnail-04.jpg",
+    alt: "Real estate video thumbnail design 04",
+    title: "Thumbnail 04",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-05.jpg",
-    alt: "Real estate thumbnail design 05",
-    title: "Property Showcase 05",
+    src: "/media/thumbnails/thumbnail-05.jpg",
+    alt: "Real estate video thumbnail design 05",
+    title: "Thumbnail 05",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-06.jpg",
-    alt: "Real estate thumbnail design 06",
-    title: "Property Showcase 06",
+    src: "/media/thumbnails/thumbnail-06.jpg",
+    alt: "Real estate video thumbnail design 06",
+    title: "Thumbnail 06",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-07.jpg",
-    alt: "Real estate thumbnail design 07",
-    title: "Property Showcase 07",
+    src: "/media/thumbnails/thumbnail-07.jpg",
+    alt: "Real estate video thumbnail design 07",
+    title: "Thumbnail 07",
+    subtitle: "Real Estate Visual",
   },
   {
-    src: "media/thumbnails/thumbnail-08.jpg",
-    alt: "Real estate thumbnail design 08",
-    title: "Property Showcase 08",
+    src: "/media/thumbnails/thumbnail-08.jpg",
+    alt: "Real estate video thumbnail design 08",
+    title: "Thumbnail 08",
+    subtitle: "Real Estate Visual",
   },
 ];
 
-/* One shared easing. Long expo-out — things settle, they don't stop. */
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
-
-/* Heading entrance — orchestrates eyebrow, title, and paragraph together
-   instead of hard-coded per-element delays. */
-const headingVariants: Variants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.12, delayChildren: 0.05 } },
+const reveal = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+    filter: "blur(10px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
 };
 
-const eyebrowVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
-};
-
-const titleVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } },
-};
-
-const paragraphVariants: Variants = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: EASE } },
+const titleVariants = {
+  hidden: {
+    opacity: 0,
+    y: 35,
+    filter: "blur(8px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.9,
+      delay: 0.15,
+      ease: [0.22, 1, 0.36, 1] as const,
+    },
+  },
 };
 
 export default function ThumbnailShowcase() {
@@ -78,139 +97,111 @@ export default function ThumbnailShowcase() {
     <section
       id="thumbnails"
       aria-labelledby="thumbnails-heading"
-      className="relative isolate overflow-hidden bg-[#08080b] px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
+      className="relative isolate overflow-hidden bg-[#08080b] px-4 py-24 sm:px-8 sm:py-32 lg:px-12"
     >
-      {/* Ambient background — quieter, cheaper blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        <motion.div
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  x: [0, 55, -20, 0],
-                  y: [0, 38, -18, 0],
-                  scale: [1, 1.15, 0.94, 1],
-                }
-          }
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/[0.10] blur-[120px]"
-        />
-        <motion.div
-          animate={
-            shouldReduceMotion
-              ? undefined
-              : {
-                  x: [0, -48, 22, 0],
-                  y: [0, -30, 18, 0],
-                  scale: [1, 0.92, 1.12, 1],
-                }
-          }
-          transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[120px]"
-        />
+      {/* Background atmosphere */}
+      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute left-1/2 top-[42%] h-[500px] w-[700px] -translate-x-1/2 rounded-full bg-purple-600/[0.12] blur-[160px]" />
+
+        <div className="absolute -left-40 top-1/2 h-80 w-80 rounded-full bg-purple-700/[0.08] blur-[130px]" />
+
+        <div className="absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-orange-500/[0.07] blur-[140px]" />
+
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(120,65,180,0.055),transparent_65%)]" />
+
+        <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(8,8,11,0.1),transparent_25%,transparent_75%,rgba(8,8,11,0.4))]" />
       </div>
 
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-[1500px]">
         {/* Section heading */}
         <motion.div
+          variants={reveal}
           initial={shouldReduceMotion ? false : "hidden"}
           whileInView="visible"
-          viewport={{ once: true, amount: 0.35 }}
-          variants={headingVariants}
-          className="mb-12 flex flex-col items-center text-center sm:mb-16 lg:mb-20"
+          viewport={{ once: true, amount: 0.25 }}
+          className="mb-12 flex flex-col items-center text-center sm:mb-16"
         >
           {/* Eyebrow */}
-          <motion.div
-            variants={eyebrowVariants}
-            className="mb-5 flex items-center justify-center gap-3"
-          >
-            <span aria-hidden="true"  />
-            <span className="text-[20px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
-              Thumbnail Showcase
+          <div className="mb-5 flex items-center justify-center gap-3">
+            <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
+              THUMBNAIL SHOWCASE
             </span>
-            <span aria-hidden="true"  />
-          </motion.div>
+          </div>
 
-          {/* One heading, gradient accent inline on the second word */}
-          <motion.h2
-            id="thumbnails-heading"
-            variants={titleVariants}
-            className="text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl"
-          >
-            First Impressions{" "}
-            <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
-              Matter.
-            </span>
-          </motion.h2>
+          {/* Heading */}
+          <div className="overflow-hidden">
+            <motion.h2
+              id="thumbnails-heading"
+              variants={titleVariants}
+              className="text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl"
+            >
+              First Impressions{" "}
+              <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
+                Matter.
+              </span>
+            </motion.h2>
+          </div>
 
+          {/* Description */}
           <motion.p
-            variants={paragraphVariants}
-            className="mt-6 max-w-xl text-sm leading-7 text-white/50 sm:text-base"
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{
+              duration: 0.8,
+              delay: 0.25,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/45 sm:text-base"
           >
-            Bold visual compositions crafted to make every property stand out.
-            Explore a collection of thumbnail designs created to capture
-            attention.
+            Every thumbnail has a purpose. Explore a collection of visual
+            concepts designed to capture attention and make every property
+            stand out.
           </motion.p>
         </motion.div>
 
-        {/* Interactive WebGL carousel.
-            Wrapper is deliberately "transparent" to the compositor — no
-            transform, no filter, no will-change. A parent transform on a
-            WebGL canvas forces a full re-composite per frame. */}
+        {/* Carousel */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 40 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-          role="region"
-          aria-label="Thumbnail carousel"
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{
+            duration: 1,
+            ease: [0.22, 1, 0.36, 1],
+          }}
           className="relative mx-auto w-full"
         >
-          {/* Stage edges — hairline gradient fades, no blur */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-          />
-
-          <div className="relative h-[340px] overflow-hidden sm:h-[430px] lg:h-[540px]">
-            <FlexCarousel
+          {/* Carousel stage */}
+          <div className="relative h-[440px] w-full sm:h-[540px] lg:h-[640px]">
+            <CircularCarousel
               items={thumbnailItems}
-              preset="liquid"
+              preset="orbit"
               intro="rise"
-              cardHeight={0.5}
-              gap={12}
-              squeeze={0.2}
-              focusOnClick
-              captions
-              fit="natural"
-              radius={0}
-              lensWidth={0.74}
-              lensHeight={1.18}
-              tilt={62}
-              roundness={1}
-              bend={0.34}
-              reach={0.38}
-              curl="twist"
-              dispersion={0.45}
-              liquid={0}
-              followCursor={false}
-              autoplay={false}
+              cardWidth={400}
+              aspectRatio={16 / 9}
+              gap={24}
+              tilt={-8}
+              perspective={2200}
+              autoplay="drift"
+              speed={8}
               interval={4}
-              captureWheel={false}
+              direction="left"
+              draggable
+              momentum={0.55}
+              snap
+              pauseOnHover
+              focusOnClick
+              parallax={0.12}
+              stretch={0.15}
+              depthFade={0.28}
+              innerShade={0.25}
+              captions={false}
+              fadeColor="#08080b"
+              cornerRadius={14}
+              className="h-full w-full"
             />
           </div>
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
-          />
         </motion.div>
-
-        {/* Bottom hint — legible, hierarchy intact, actionable verbs emphasized */}
-  
       </div>
     </section>
   );

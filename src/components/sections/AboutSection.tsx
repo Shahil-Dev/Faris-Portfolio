@@ -93,9 +93,9 @@ export default function AboutSection() {
           initial={reducedMotion ? false : "hidden"}
           whileInView="visible"
           viewport={{ once: true, amount: 0.3 }}
-          className="mb-14 flex items-center gap-3"
+          className="mb-14 flex items-center mx-auto text-center justify-center gap-3"
         >
-          <span className="h-px w-9 bg-orange-400" />
+         
           <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
             THE PERSON BEHIND THE FRAME
           </span>
@@ -118,81 +118,12 @@ export default function AboutSection() {
             }}
             className="relative mx-auto w-full max-w-[480px]"
           >
-            {/* Decorative frame */}
-            <div className="absolute -right-3 -top-3 h-full w-full rounded-[3px] border border-purple-400/25 sm:-right-5 sm:-top-5" />
+            
 
-            <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-[#382044] via-[#17131e] to-[#261a19]">
-              {/* Replace this placeholder with the actual portrait */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <motion.div
-                  animate={
-                    reducedMotion
-                      ? undefined
-                      : {
-                          scale: [1, 1.08, 1],
-                          opacity: [0.2, 0.4, 0.2],
-                        }
-                  }
-                  transition={{
-                    duration: 7,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                  className="absolute h-[65%] w-[65%] rounded-full bg-purple-500/30 blur-[90px]"
-                />
-
-                <div className="relative flex h-20 w-20 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] backdrop-blur-md">
-                  <Clapperboard
-                    size={29}
-                    strokeWidth={1}
-                    className="text-white/60"
-                  />
-                </div>
-
-                <p className="relative mt-5 text-[9px] font-medium tracking-[0.25em] text-white/45">
-                  PORTRAIT PLACEHOLDER
-                </p>
-                <p className="relative mt-2 text-[10px] text-white/25">
-                  Replace with your photograph
-                </p>
-              </div>
-
-              {/* Cinematic overlays */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-white/[0.03]" />
-              <div className="absolute inset-0 border border-white/[0.08]" />
-
-              <motion.div
-                initial={{ y: "100%" }}
-                whileInView={{ y: "0%" }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 1.1,
-                  delay: 0.15,
-                  ease: [0.76, 0, 0.24, 1],
-                }}
-                className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent"
-              />
-
-              <div className="absolute bottom-6 left-6">
-                <span className="text-[9px] font-medium tracking-[0.25em] text-white/55">
-                  CREATIVE IDENTITY
-                </span>
-              </div>
-            </div>
+            <img src="/media/images/final.png" alt="" />
 
             {/* Floating decorative index */}
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.7, duration: 0.7 }}
-              className="absolute -bottom-5 -right-3 flex items-center gap-3 border border-white/10 bg-[#17131d] px-5 py-4 shadow-2xl sm:-right-8"
-            >
-              <span className="h-2 w-2 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.8)]" />
-              <span className="text-[9px] tracking-[0.2em] text-white/65">
-                CREATIVE MINDSET
-              </span>
-            </motion.div>
+           
           </motion.div>
 
           {/* About content */}
@@ -211,7 +142,7 @@ export default function AboutSection() {
               </p>
 
               <h2 className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
-                Faris
+                Farisul
                 <span className="block bg-gradient-to-r from-purple-300 via-white to-orange-200 bg-clip-text text-transparent">
                   Jihan.
                 </span>
@@ -235,14 +166,7 @@ export default function AboutSection() {
                 atmosphere, sound, and detail.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <span className="border border-purple-300/20 bg-purple-400/[0.07] px-4 py-2 text-[9px] font-medium tracking-[0.16em] text-purple-200">
-                  REAL ESTATE FILM EDITING
-                </span>
-                <span className="border border-orange-300/20 bg-orange-400/[0.05] px-4 py-2 text-[9px] font-medium tracking-[0.16em] text-orange-200">
-                  VISUAL STORYTELLING
-                </span>
-              </div>
+              
             </motion.div>
           </div>
         </div>

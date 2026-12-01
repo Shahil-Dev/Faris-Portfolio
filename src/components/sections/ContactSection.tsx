@@ -1,33 +1,53 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Mail, Send, MessageCircle } from "lucide-react";
-const services = [
-  "Long-form Video Editing",
-  "Short-form Video Editing",
-  "Thumbnail Design",
-  "Other / Not Sure Yet",
+import {
+  Mail,
+  MessageCircle,
+  Send,
+  CalendarDays,
+  ArrowUpRight,
+} from "lucide-react";
+
+const contactLinks = [
+  {
+    label: "Email Us",
+    icon: Mail,
+    href: "mailto:YOUR_EMAIL@example.com",
+    external: false,
+  },
+  {
+    label: "WhatsApp Us",
+    icon: MessageCircle,
+    href: "https://wa.me/1234567890",
+    external: true,
+  },
+  {
+    label: "Telegram",
+    icon: Send,
+    href: "https://t.me/yourusername",
+    external: true,
+  },
+  {
+    label: "Book a Call",
+    icon: CalendarDays,
+    href: "https://calendly.com/farisuljihan/30min",
+    external: true,
+  },
 ];
 
 export default function ContactSection() {
-  const shouldReduceMotion = useReducedMotion();
-  const [currentYear, setCurrentYear] = useState<number | null>(null);
-
-  useEffect(() => {
-    setCurrentYear(new Date().getFullYear());
-  }, []);
+  const reduceMotion = useReducedMotion();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [service, setService] = useState("");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    
 
     if (!name.trim() || !email.trim() || !message.trim()) {
       setError("Please complete all required fields.");
@@ -39,222 +59,211 @@ export default function ContactSection() {
       return;
     }
 
-    const subject = encodeURIComponent(
-      `Project Inquiry${service ? ` — ${service}` : ""}`,
-    );
+    const subject = encodeURIComponent("New Project Inquiry");
 
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nService: ${service || "Not specified"}\n\nProject Details:\n${message}`,
+      `Name: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`,
     );
 
-    // Replace with the real email address.
     window.location.href = `mailto:YOUR_EMAIL@example.com?subject=${subject}&body=${body}`;
   };
+
+  const reveal = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 };
 
   return (
     <section
       id="contact"
-      className="relative isolate overflow-hidden bg-[#09090d] px-5 py-24 sm:px-8 sm:py-32 lg:px-12"
+      className="relative isolate overflow-hidden bg-[#09090d] px-5 py-24 text-white sm:px-8 lg:px-16 lg:py-32"
     >
-      {/* Ambient lighting */}
+      {/* Ambient Lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-purple-700/10 blur-[140px]"
+        className="pointer-events-none absolute -left-40 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-purple-600/[0.09] blur-[140px]"
       />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[420px] w-[420px] rounded-full bg-orange-500/[0.07] blur-[140px]"
       />
 
-      <div className="mx-auto max-w-7xl">
-        {/* Heading */}
+      <div className="mx-auto max-w-[1440px]">
+        {/* Section Heading */}
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+          initial={reveal}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="mb-14 flex flex-col items-center text-center md:mb-16"
         >
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-8 bg-orange-400" />
-            <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300">
-              GET IN TOUCH
-            </span>
-          </div>
+          <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
+            Contact Us
+          </span>
 
-          <h2 className="max-w-4xl text-4xl font-semibold leading-[1.05] tracking-[-0.055em] text-white sm:text-6xl lg:text-7xl">
-            Let&apos;s create
+          <h2 className="font-heading text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            Have a Project?
             <br />
-            something <span className="text-purple-400">remarkable.</span>
+            <span className="bg-gradient-to-r from-purple-500 via-white to-orange-200 bg-clip-text text-transparent">
+              Let&apos;s Talk.
+            </span>
           </h2>
 
-          <p className="mt-7 max-w-lg text-sm leading-7 text-white/45 sm:text-base">
-            Have a property, a vision, or a project in mind? Let&apos;s talk
-            about how thoughtful editing can bring it to life.
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/45 sm:text-base">
+            Tell me about your footage and your goals. I&apos;ll get back to you
+            fast with the best way to move forward.
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-          {/* Contact information */}
-          <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, x: -25 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="flex flex-col"
-          >
-            <span className="text-xs font-semibold tracking-[0.2em] text-white/35">
-              CONTACT INFORMATION
-            </span>
+        {/* Contact Container */}
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: 35 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{
+            duration: 0.85,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          className="relative overflow-hidden rounded-[28px] border border-white/[0.09] bg-[#111116]/95 p-6 shadow-[0_25px_100px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-9 lg:p-14 xl:p-16"
+        >
+          {/* Inner Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -left-32 top-0 h-72 w-72 rounded-full bg-purple-600/[0.06] blur-[110px]"
+          />
 
-            <div className="mt-8 flex items-center gap-4">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-purple-400/20 bg-purple-400/[0.08] text-purple-300">
-                <Mail size={20} />
-              </div>
-              <div>
-                <p className="text-xs text-white/35">Email</p>
-                <p className="mt-1 text-sm text-white/80">
-                  YOUR_EMAIL@example.com
-                </p>
-              </div>
-            </div>
+          <div className="relative grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16 xl:gap-20">
+            {/* Left: Contact Links */}
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="flex flex-col justify-center gap-5"
+            >
+              {contactLinks.map((item, index) => {
+                const Icon = item.icon;
 
-            <div className="mt-6 flex gap-3">
-              <a
-                href="https://instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram profile"
-                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-xs font-bold tracking-wider text-white/60 transition-all hover:border-purple-400/40 hover:bg-purple-400/10 hover:text-white"
-              >
-                IG
-              </a>
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    whileHover={reduceMotion ? undefined : { y: -3, x: 3 }}
+                    whileTap={reduceMotion ? undefined : { scale: 0.985 }}
+                    transition={{
+                      duration: 0.25,
+                      ease: "easeOut",
+                    }}
+                    className="group flex min-h-[86px] items-center justify-between gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.025] px-5 py-4 transition-all duration-300 hover:border-purple-400/40 hover:bg-purple-500/[0.06] hover:shadow-[0_8px_35px_rgba(139,92,246,0.08)] sm:px-6"
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-purple-300/20 bg-gradient-to-br from-purple-500/30 to-purple-700/20 text-purple-200 shadow-[0_0_25px_rgba(139,92,246,0.12)] transition-all duration-300 group-hover:border-purple-300/40 group-hover:from-purple-500/40 group-hover:to-purple-700/30">
+                        <Icon size={21} strokeWidth={1.8} />
+                      </div>
 
-              <a
-                href="https://linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 text-xs font-bold tracking-wider text-white/60 transition-all hover:border-purple-400/40 hover:bg-purple-400/10 hover:text-white"
-              >
-                in
-              </a>
-            </div>
+                      <span className="text-sm font-semibold text-white/85 transition-colors duration-300 group-hover:text-white sm:text-base">
+                        {item.label}
+                      </span>
+                    </div>
 
-            <div className="mt-auto hidden pt-16 lg:block">
-              <div className="flex items-center gap-3 text-white/30">
-                <MessageCircle size={17} />
-                <span className="text-xs tracking-wide">
-                  Open to creative collaborations
+                    <ArrowUpRight
+                      size={18}
+                      className="shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-purple-300"
+                    />
+                  </motion.a>
+                );
+              })}
+            </motion.div>
+
+            {/* Right: Contact Form */}
+            <motion.form
+              onSubmit={handleSubmit}
+              initial={reduceMotion ? false : { opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="flex flex-col"
+            >
+              {/* Full Name */}
+              <label className="mb-5 block">
+                <span className="mb-3 block text-sm font-medium text-white/65">
+                  Full Name
                 </span>
-              </div>
-            </div>
-          </motion.div>
 
-          {/* Contact form */}
-          <motion.form
-            onSubmit={handleSubmit}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.12 }}
-            className="rounded-2xl border border-white/10 bg-[#111116] p-6 sm:p-9"
-          >
-            <div className="mb-9">
-              <span className="text-[10px] font-semibold tracking-[0.25em] text-purple-300">
-                PROJECT INQUIRY
-              </span>
-              <h3 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-                Tell me about your project.
-              </h3>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-              <label className="block">
-                <span className="mb-3 block text-xs text-white/55">
-                  Your Name *
-                </span>
                 <input
+                  type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="w-full rounded-lg border border-white/10 bg-white/[0.035] px-4 py-4 text-sm text-white outline-none transition-colors placeholder:text-white/20 focus:border-purple-400/60"
+                  placeholder="Your name"
+                  className="h-[62px] w-full rounded-xl border border-white/[0.07] bg-white/[0.035] px-5 text-sm text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-purple-400/50 focus:bg-purple-500/[0.035] focus:ring-2 focus:ring-purple-500/10"
                 />
               </label>
 
-              <label className="block">
-                <span className="mb-3 block text-xs text-white/55">
-                  Email Address *
+              {/* Email */}
+              <label className="mb-5 block">
+                <span className="mb-3 block text-sm font-medium text-white/65">
+                  Email
                 </span>
+
                 <input
-                  required
                   type="email"
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-lg border border-white/10 bg-white/[0.035] px-4 py-4 text-sm text-white outline-none transition-colors placeholder:text-white/20 focus:border-purple-400/60"
+                  className="h-[62px] w-full rounded-xl border border-white/[0.07] bg-white/[0.035] px-5 text-sm text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-purple-400/50 focus:bg-purple-500/[0.035] focus:ring-2 focus:ring-purple-500/10"
                 />
               </label>
-            </div>
 
-            <label className="mt-6 block">
-              <span className="mb-3 block text-xs text-white/55">
-                Service Interested In
-              </span>
-              <select
-                value={service}
-                onChange={(e) => setService(e.target.value)}
-                className="w-full rounded-lg border border-white/10 bg-[#18181f] px-4 py-4 text-sm text-white/70 outline-none transition-colors focus:border-purple-400/60"
-              >
-                <option value="">Select a service</option>
-                {services.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-            </label>
+              {/* Message */}
+              <label className="mb-6 block">
+                <span className="mb-3 block text-sm font-medium text-white/65">
+                  Message
+                </span>
 
-            <label className="mt-6 block">
-              <span className="mb-3 block text-xs text-white/55">
-                Tell me about your project *
-              </span>
-              <textarea
-                required
-                rows={5}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                placeholder="Share your ideas, goals, and project details..."
-                className="w-full resize-none rounded-lg border border-white/10 bg-white/[0.035] px-4 py-4 text-sm leading-6 text-white outline-none transition-colors placeholder:text-white/20 focus:border-purple-400/60"
-              />
-            </label>
+                <textarea
+                  required
+                  rows={5}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="Tell me about your project..."
+                  className="min-h-[145px] w-full resize-y rounded-xl border border-white/[0.07] bg-white/[0.035] px-5 py-4 text-sm leading-6 text-white outline-none transition-all duration-300 placeholder:text-white/30 focus:border-purple-400/50 focus:bg-purple-500/[0.035] focus:ring-2 focus:ring-purple-500/10"
+                />
+              </label>
 
-            {error && (
-              <p role="alert" className="mt-5 text-sm text-red-400">
-                {error}
+              {/* Error */}
+              {error && (
+                <p role="alert" className="mb-4 text-sm text-red-400">
+                  {error}
+                </p>
+              )}
+
+              {/* Submit Button */}
+              <div className="flex justify-center pt-1">
+                <motion.button
+                  type="submit"
+                  whileHover={reduceMotion ? undefined : { scale: 1.04 }}
+                  whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+                  className="group flex min-h-[58px] min-w-[210px] items-center justify-center gap-3 rounded-full bg-gradient-to-r from-purple-600 to-purple-500 px-8 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(139,92,246,0.2)] transition-all duration-300 hover:from-purple-500 hover:to-purple-400 hover:shadow-[0_10px_40px_rgba(139,92,246,0.32)]"
+                >
+                  Send Message
+                  <Send
+                    size={17}
+                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  />
+                </motion.button>
+              </div>
+
+              <p className="mt-5 text-center text-[11px] leading-5 text-white/30">
+                Your message will be prepared in your default email application.
               </p>
-            )}
-
-            <button
-              type="submit"
-              className="group mt-8 flex w-full items-center justify-center gap-3 rounded-lg bg-purple-500 px-6 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-purple-400 hover:shadow-[0_0_35px_rgba(139,92,246,0.25)]"
-            >
-              Prepare Email
-              <Send
-                size={16}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </button>
-
-            <p className="mt-4 text-center text-[11px] leading-5 text-white/30">
-              Your default email application will open with your project details
-              ready to send.
-            </p>
-          </motion.form>
-        </div>
-
-        {/* Footer */}
-       
+            </motion.form>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

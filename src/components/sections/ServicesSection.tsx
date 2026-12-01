@@ -246,30 +246,7 @@ export default function ServicesSection() {
           })}
         </motion.div>
 
-        {/* Closing line */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="mt-14 flex flex-col items-start justify-between gap-5 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center"
-        >
-          <p className="max-w-lg text-sm leading-7 text-white/40">
-            From the first cut to the final frame, the goal is always the same:
-            make every property look its best.
-          </p>
-
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-3 text-xs font-semibold tracking-[0.16em] text-white transition-colors hover:text-orange-300"
-          >
-            LET&apos;S WORK TOGETHER
-            <ArrowUpRight
-              size={16}
-              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
-            />
-          </a>
-        </motion.div>
+   
       </div>
     </section>
   );

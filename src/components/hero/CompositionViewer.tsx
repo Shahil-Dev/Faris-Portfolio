@@ -122,8 +122,8 @@ export default function CompositionViewer({
           aria-pressed={!muted}
           className="absolute right-4 top-4 z-20 flex items-center gap-2 rounded-full border border-white/[0.12] bg-black/50 px-3.5 py-2 text-[10px] font-medium tracking-[0.1em] text-white/70 transition-all duration-250 hover:border-white/[0.22] hover:text-white/90"
         >
-          {muted ? <VolumeX size={13} /> : <Volume2 size={13} />}
-          <span>{muted ? "Sound Off" : "Sound On"}</span>
+          {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+          <span>{muted ? "" : ""}</span>
         </button>
 
         {/* Video metadata — quiet, informational */}

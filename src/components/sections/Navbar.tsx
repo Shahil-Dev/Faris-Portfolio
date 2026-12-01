@@ -81,8 +81,7 @@ function Brand({
     >
       <span className="relative flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/15 bg-white/[0.03] transition-colors duration-500 group-hover:border-purple-300/50 group-hover:bg-purple-400/[0.08]">
         <span className="font-mono text-[15px] font-semibold leading-none text-white">
-          F
-          {/* The period breathes, like an on-air light. */}
+          F{/* The period breathes, like an on-air light. */}
           <motion.span
             aria-hidden
             className="ml-[2px] inline-block h-1 w-1 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(168,85,247,0.9)]"
@@ -111,6 +110,7 @@ function Brand({
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [isVisible, setIsVisible] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const reduceMotion = Boolean(shouldReduceMotion);
 
@@ -131,6 +131,33 @@ export default function Navbar() {
     lockUntil.current = performance.now() + 1100;
     setActiveSection(id);
     setMenuOpen(false);
+  }, []);
+
+  /* Navbar visibility: show from Long-form section onward */
+  useEffect(() => {
+    const longFormSection = document.getElementById("long-form");
+
+    if (!longFormSection) return;
+
+    const updateVisibility = () => {
+      const sectionTop =
+        longFormSection.getBoundingClientRect().top + window.scrollY;
+
+      setIsVisible(window.scrollY >= sectionTop - 72);
+    };
+
+    updateVisibility();
+
+    window.addEventListener("scroll", updateVisibility, {
+      passive: true,
+    });
+
+    window.addEventListener("resize", updateVisibility);
+
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
   }, []);
 
   /* Active section tracking ------------------------------------------------ */
@@ -156,7 +183,7 @@ export default function Navbar() {
       {
         rootMargin: "-25% 0px -60% 0px",
         threshold: [0, 0.1, 0.25, 0.5],
-      }
+      },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -182,7 +209,7 @@ export default function Navbar() {
       if (event.key !== "Tab") return;
 
       const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
-        "a[href], button:not([disabled])"
+        "a[href], button:not([disabled])",
       );
       if (!focusable || focusable.length === 0) return;
 
@@ -220,10 +247,21 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={reduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-        className="absolute inset-x-0 top-0 z-50 bg-gradient-to-b from-black/55 to-transparent"
+        initial={false}
+        animate={{
+          opacity: isVisible ? 1 : 0,
+          y: isVisible ? 0 : -18,
+        }}
+        transition={{
+          duration: reduceMotion ? 0 : 0.55,
+          ease: EASE,
+        }}
+        aria-hidden={!isVisible}
+        inert={!isVisible}
+        style={{
+          pointerEvents: isVisible ? "auto" : "none",
+        }}
+        className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.06] bg-[#09090d]/80 shadow-[0_8px_35px_rgba(0,0,0,0.18)] backdrop-blur-xl"
       >
         <nav
           aria-label="Main navigation"
@@ -246,9 +284,7 @@ export default function Navbar() {
                     onClick={() => handleNavigate(link.id)}
                     aria-current={isActive ? "location" : undefined}
                     className={`group relative block rounded-md px-3 py-3 text-[13px] font-medium transition-colors duration-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-purple-300/70 2xl:px-4 ${
-                      isActive
-                        ? "text-white"
-                        : "text-white/60 hover:text-white"
+                      isActive ? "text-white" : "text-white/60 hover:text-white"
                     }`}
                   >
                     {link.label}

@@ -12,24 +12,54 @@ import {
 } from "lucide-react";
 
 const layers = [
-  { name: "Hero_Reel.mp4", color: "bg-purple-500", width: "75%", type: "video" },
-  { name: "Property_Footage.mp4", color: "bg-orange-500", width: "58%", type: "video" },
-  { name: "Motion_Graphics", color: "bg-violet-400", width: "68%", type: "video" },
-  { name: "Music_Bed.mp3", color: "bg-emerald-500", width: "82%", type: "audio" },
+  {
+    name: "Hero_Reel.mp4",
+    color: "bg-purple-500",
+    width: "75%",
+    type: "video",
+  },
+  {
+    name: "Property_Footage.mp4",
+    color: "bg-orange-500",
+    width: "58%",
+    type: "video",
+  },
+  {
+    name: "Motion_Graphics",
+    color: "bg-violet-400",
+    width: "68%",
+    type: "video",
+  },
+  {
+    name: "Music_Bed.mp3",
+    color: "bg-emerald-500",
+    width: "82%",
+    type: "audio",
+  },
 ];
 
-const rulerMarks = ["00:00", "00:05", "00:10", "00:15", "00:20", "00:25", "00:30"];
+const rulerMarks = [
+  "00:00",
+  "00:05",
+  "00:10",
+  "00:15",
+  "00:20",
+  "00:25",
+  "00:30",
+];
 
 export default function Timeline() {
   return (
-    <section className="flex h-[230px] shrink-0 flex-col border-t border-white/10 bg-[#111116] sm:h-[250px]">
+    <section className="flex h-[250px] w-full shrink-0 flex-col border-t border-white/10 bg-[#111116] lg:h-[280px]">
       {/* Timeline toolbar */}
       <div className="flex h-10 shrink-0 items-center justify-between border-b border-white/10 px-3">
         <div className="flex items-center gap-2">
           <ChevronDown size={13} className="text-white/40" />
+
           <span className="text-[10px] font-semibold uppercase tracking-wider text-white/65">
             Timeline
           </span>
+
           <span className="rounded bg-purple-500/15 px-2 py-0.5 text-[8px] text-purple-300">
             MAIN COMP
           </span>
@@ -37,9 +67,11 @@ export default function Timeline() {
 
         <div className="flex items-center gap-3 text-white/40">
           <ZoomOut size={13} />
+
           <div className="h-1 w-16 rounded-full bg-white/15">
             <div className="h-1 w-1/2 rounded-full bg-purple-400" />
           </div>
+
           <ZoomIn size={13} />
           <Plus size={14} />
         </div>
@@ -58,12 +90,23 @@ export default function Timeline() {
               key={layer.name}
               className="flex h-9 items-center gap-2 border-b border-white/5 px-2"
             >
-              <ChevronRight size={11} className="shrink-0 text-white/25" />
+              <ChevronRight
+                size={11}
+                className="shrink-0 text-white/25"
+              />
+
               {layer.type === "audio" ? (
-                <AudioLines size={12} className="shrink-0 text-emerald-400" />
+                <AudioLines
+                  size={12}
+                  className="shrink-0 text-emerald-400"
+                />
               ) : (
-                <Film size={12} className="shrink-0 text-purple-400" />
+                <Film
+                  size={12}
+                  className="shrink-0 text-purple-400"
+                />
               )}
+
               <span className="truncate text-[9px] text-white/55">
                 {layer.name}
               </span>
@@ -139,13 +182,11 @@ export default function Timeline() {
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Timeline footer */}
       <div className="flex h-7 shrink-0 items-center justify-between border-t border-white/10 px-3 text-[9px] text-white/35">
         <span>00:00:12:18</span>
         <span>4 Layers · 30 FPS</span>
       </div>
-
-     
     </section>
   );
 }
