@@ -119,66 +119,42 @@ export default function WorkflowSection() {
           }}
           className="mb-20 flex flex-col justify-between gap-8 lg:mb-28 lg:flex-row lg:items-end"
         >
-          <div className="max-w-3xl">
-            <div className="mb-5 flex items-center gap-3">
-              <motion.span
-                initial={{ width: 0 }}
-                whileInView={{ width: 36 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="h-px bg-orange-400"
-              />
-              <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
-                FROM CONCEPT TO COMPLETION
-              </span>
-            </div>
+         
 
-            <div >
-              <motion.h2
-                initial={reducedMotion ? false : { y: "110%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.85,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl"
-              >
-                The Creative
-              </motion.h2>
-            </div>
+<div className="mx-auto max-w-3xl text-center">
+  <div className="mb-5 flex items-center justify-center gap-3">
+    <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
+      FROM CONCEPT TO COMPLETION
+    </span>
+  </div>
 
-            <div className="overflow-hidden">
-              <motion.h2
-                initial={reducedMotion ? false : { y: "110%" }}
-                whileInView={{ y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.85,
-                  delay: 0.15,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="bg-gradient-to-r from-purple-300 via-white to-orange-200 bg-clip-text text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-transparent sm:text-5xl lg:text-7xl"
-              >
-                Workflow.
-              </motion.h2>
-            </div>
+  <div>
+    <motion.h2
+      initial={reducedMotion ? false : { y: "110%" }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true }}
+      transition={{
+        duration: 0.85,
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      className="text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl"
+    >
+      The Creative{" "}
+      <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
+        Matter.
+      </span>
+    </motion.h2>
+  </div>
 
-            <p className="mt-6 max-w-xl text-sm leading-7 text-white/45 sm:text-base">
-              A considered process where every stage has a purpose,
-              transforming raw footage into a polished cinematic experience.
-            </p>
-          </div>
+  <div className="overflow-hidden"></div>
 
-          <div className="flex items-center gap-3 text-white/35">
-            <span className="text-[10px] font-medium tracking-[0.2em]">
-              FOUR STEPS
-            </span>
-            <span className="h-px w-10 bg-white/20" />
-            <span className="text-[10px] tracking-[0.2em]">
-              ONE CREATIVE JOURNEY
-            </span>
-          </div>
+  <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/45 sm:text-base">
+    You provide the raw footage, I take care of every detail, and the result is a thoughtfully crafted cinematic experience.
+  </p>
+</div>
+
+
+         
         </motion.div>
 
         {/* Desktop timeline */}
@@ -358,15 +334,9 @@ export default function WorkflowSection() {
           transition={{ duration: 0.8 }}
           className="mt-20 flex flex-col items-start justify-between gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-center"
         >
-          <p className="max-w-lg text-sm leading-7 text-white/40">
-            Thoughtful planning. Intentional storytelling. Refined execution.
-            Every stage contributes to the final experience.
-          </p>
+      
 
-          <div className="flex items-center gap-3 text-[9px] font-semibold tracking-[0.2em] text-purple-300">
-            THE PROCESS MATTERS
-            <ArrowDown size={14} />
-          </div>
+         
         </motion.div>
       </div>
     </section>

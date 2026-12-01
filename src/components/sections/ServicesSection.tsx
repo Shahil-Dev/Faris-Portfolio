@@ -19,7 +19,7 @@ const services = [
       "Transform property footage into compelling cinematic experiences that showcase every detail and keep viewers engaged.",
     features: [
       "Real estate films & property tours",
-      "Cinematic storytelling",
+      "Cinematic storytelling & motion graphics",
       "Color grading & sound design",
       "Professional pacing & transitions",
     ],
@@ -100,31 +100,38 @@ export default function ServicesSection() {
 
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="mb-16 flex flex-col justify-between gap-7 md:mb-20 md:flex-row md:items-end"
-        >
-          <div>
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-orange-400" />
-              <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300">
-                WHAT I DO
+   
+          <motion.div
+           initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+           whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+           transition={{ duration: 0.7, ease: "easeOut" }}
+            className="mb-16 flex flex-col items-center justify-center gap-7 text-center md:mb-20"
+>
+            <div className="mx-auto w-full text-center">
+               <div className="mb-5 flex items-center justify-center gap-3">
+               <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
+                SERVICES
               </span>
-            </div>
+               </div>
 
-            <h2 className="text-4xl font-semibold tracking-[-0.055em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
-              Services<span className="text-purple-400">.</span>
-            </h2>
-          </div>
+                  <h2 className="text-4xl font-semibold tracking-[-0.055em] text-white sm:text-5xl md:text-6xl lg:text-6xl">
+                  Complete Creative{" "}
+                  <span className="bg-gradient-to-r from-purple-500 via-white to-orange-200 bg-clip-text text-transparent">
+                 Solutions.
+                 </span>
+                  </h2>
 
-          <p className="max-w-md text-sm leading-7 text-white/45 sm:text-base">
-            Every frame has a purpose. Every detail contributes to a visual
-            experience that makes a property memorable.
-          </p>
-        </motion.div>
+                 <p
+                 style={{ textAlign: "center", marginInline: "auto" }}
+                  className="mt-6 block w-full max-w-xl text-sm leading-7 text-white/45 sm:text-base"
+                  >
+                  Every frame has a purpose. Every detail contributes to a visual
+                   experience that makes a property memorable.
+                  </p>
+                 </div>
+                </motion.div>
+
 
         {/* Service cards */}
         <motion.div

@@ -61,6 +61,11 @@ const cardVariants: Variants = {
   },
 };
 
+const eyebrowVariants: Variants = {
+  hidden: { opacity: 0, y: 8 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+};
+
 /* One shared ambient float. Same curve, same distance — only the duration
    differs slightly, so the four cards feel related, not random. */
 const floatVariants = (index: number): Variants => ({
@@ -289,6 +294,19 @@ export default function ShortFormSection() {
       </div>
 
       <div className="mx-auto max-w-[1400px]">
+
+         <motion.div
+            variants={eyebrowVariants}
+            className="mb-5 flex items-center justify-center gap-3"
+          >
+            <span aria-hidden="true" />
+            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
+              Short Form
+            </span>
+            <span aria-hidden="true" />
+          </motion.div>
+
+
         {/* Section heading */}
         <motion.div
           initial={shouldReduceMotion ? false : "hidden"}
@@ -300,6 +318,8 @@ export default function ShortFormSection() {
           }}
           className="mb-14 flex flex-col items-center text-center md:mb-20"
         >
+          
+   
           <motion.h2
             id="short-form-heading"
             variants={{
@@ -312,11 +332,14 @@ export default function ShortFormSection() {
             }}
             className="text-4xl font-semibold leading-[1.06] tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
           >
-            Short-form{" "}
+            Every Second{" "}
            
 
-            <span className="text-purple-400"> Stories.</span>
+            <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
+              Counts.
+            </span>
           </motion.h2>
+          
 
           <motion.p
             variants={{
@@ -329,9 +352,11 @@ export default function ShortFormSection() {
             }}
             className="mx-auto mt-5 max-w-lg text-sm leading-7 text-white/50 sm:text-base"
           >
-            Cinematic short-form videos for modern real estate siyam nesha kore.
+            I create high-energy vertical videos for TikTok, Reels, and Shorts, designed to grab attention from the first second and keep viewers watching till the end.
           </motion.p>
+          
         </motion.div>
+        
 
         {/* Video cards — one orchestrated entrance across the whole grid */}
         <motion.div
@@ -350,6 +375,7 @@ export default function ShortFormSection() {
             />
           ))}
         </motion.div>
+         
       </div>
     </section>
   );

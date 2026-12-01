@@ -127,21 +127,21 @@ export default function ThumbnailShowcase() {
             variants={eyebrowVariants}
             className="mb-5 flex items-center justify-center gap-3"
           >
-            <span aria-hidden="true" className="h-px w-10 bg-orange-400/70" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
+            <span aria-hidden="true"  />
+            <span className="text-[20px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
               Thumbnail Showcase
             </span>
-            <span aria-hidden="true" className="h-px w-10 bg-orange-400/70" />
+            <span aria-hidden="true"  />
           </motion.div>
 
           {/* One heading, gradient accent inline on the second word */}
           <motion.h2
             id="thumbnails-heading"
             variants={titleVariants}
-            className="text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-7xl"
+            className="text-4xl font-semibold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl"
           >
             First Impressions{" "}
-            <span className="bg-gradient-to-r from-purple-300 via-white to-orange-200 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
               Matter.
             </span>
           </motion.h2>
@@ -210,25 +210,7 @@ export default function ThumbnailShowcase() {
         </motion.div>
 
         {/* Bottom hint — legible, hierarchy intact, actionable verbs emphasized */}
-        <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.25, ease: EASE }}
-          className="mt-8 flex items-center justify-center gap-3 text-center"
-        >
-          <span aria-hidden="true" className="h-px w-6 bg-white/15" />
-          <p className="text-[11px] font-medium tracking-[0.2em] text-white/45 sm:text-xs">
-            <span className="font-semibold text-white/65">Drag</span> to
-            browse{" "}
-            <span aria-hidden="true" className="mx-1 text-white/25">
-              ·
-            </span>{" "}
-            <span className="font-semibold text-white/65">Click</span> a card
-            to focus
-          </p>
-          <span aria-hidden="true" className="h-px w-6 bg-white/15" />
-        </motion.div>
+  
       </div>
     </section>
   );
