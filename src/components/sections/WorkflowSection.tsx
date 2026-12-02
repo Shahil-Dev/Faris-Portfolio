@@ -7,7 +7,6 @@ import {
   Clapperboard,
   SlidersHorizontal,
   Send,
-  ArrowDown,
 } from "lucide-react";
 
 const workflow = [
@@ -99,7 +98,7 @@ export default function WorkflowSection() {
         />
       </div>
 
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <motion.div
           initial={

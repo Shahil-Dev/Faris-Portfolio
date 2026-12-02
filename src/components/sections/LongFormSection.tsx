@@ -127,9 +127,12 @@ export default function LongFormSection() {
             }}
             className="mb-12 flex flex-col items-center text-center md:mb-16"
           >
+              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
+            Long-form Form
+          </span>
             <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Long-form{" "}
-              <span className="text-purple-400">Videos.</span>
+            Stories Worth {" "}
+              <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">Watching.</span>
             </h2>
 
             <p className="mx-auto max-w-lg pt-6 text-center text-sm leading-6 text-white/50 sm:text-base">

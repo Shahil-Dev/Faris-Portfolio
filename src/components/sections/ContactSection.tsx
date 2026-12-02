@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, type FormEvent } from "react";
@@ -14,26 +15,30 @@ const contactLinks = [
   {
     label: "Email Us",
     icon: Mail,
-    href: "mailto:YOUR_EMAIL@example.com",
+    href: "mailto:farisuljihan@gmail.com?subject=Project%20Inquiry",
     external: false,
+    disabled: false,
   },
   {
     label: "WhatsApp Us",
     icon: MessageCircle,
-    href: "https://wa.me/1234567890",
+    href: "https://wa.me/8801862292376",
     external: true,
+    disabled: false,
   },
   {
     label: "Telegram",
     icon: Send,
-    href: "https://t.me/yourusername",
-    external: true,
+    href: undefined,
+    external: false,
+    disabled: true,
   },
   {
     label: "Book a Call",
     icon: CalendarDays,
     href: "https://calendly.com/farisuljihan/30min",
     external: true,
+    disabled: false,
   },
 ];
 
@@ -62,13 +67,16 @@ export default function ContactSection() {
     const subject = encodeURIComponent("New Project Inquiry");
 
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`,
+      `Name: ${name}\nEmail: ${email}\n\nProject Details:\n${message}`
     );
 
-    window.location.href = `mailto:YOUR_EMAIL@example.com?subject=${subject}&body=${body}`;
+    window.location.href =
+      `mailto:farisuljihan@gmail.com?subject=${subject}&body=${body}`;
   };
 
-  const reveal = reduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 25 };
+  const reveal = reduceMotion
+    ? { opacity: 1, y: 0 }
+    : { opacity: 0, y: 25 };
 
   return (
     <section
@@ -142,23 +150,11 @@ export default function ContactSection() {
               transition={{ duration: 0.7, delay: 0.1 }}
               className="flex flex-col justify-center gap-5"
             >
-              {contactLinks.map((item, index) => {
+              {contactLinks.map((item) => {
                 const Icon = item.icon;
 
-                return (
-                  <motion.a
-                    key={item.label}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                    whileHover={reduceMotion ? undefined : { y: -3, x: 3 }}
-                    whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-                    transition={{
-                      duration: 0.25,
-                      ease: "easeOut",
-                    }}
-                    className="group flex min-h-[86px] items-center justify-between gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.025] px-5 py-4 transition-all duration-300 hover:border-purple-400/40 hover:bg-purple-500/[0.06] hover:shadow-[0_8px_35px_rgba(139,92,246,0.08)] sm:px-6"
-                  >
+                const buttonContent = (
+                  <>
                     <div className="flex items-center gap-4">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-purple-300/20 bg-gradient-to-br from-purple-500/30 to-purple-700/20 text-purple-200 shadow-[0_0_25px_rgba(139,92,246,0.12)] transition-all duration-300 group-hover:border-purple-300/40 group-hover:from-purple-500/40 group-hover:to-purple-700/30">
                         <Icon size={21} strokeWidth={1.8} />
@@ -173,6 +169,44 @@ export default function ContactSection() {
                       size={18}
                       className="shrink-0 text-white/25 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-purple-300"
                     />
+                  </>
+                );
+
+                const commonClass =
+                  "group flex min-h-[86px] items-center justify-between gap-4 rounded-2xl border border-white/[0.09] bg-white/[0.025] px-5 py-4 transition-all duration-300 sm:px-6";
+
+                if (item.disabled) {
+                  return (
+                    <div
+                      key={item.label}
+                      aria-disabled="true"
+                      title="Coming soon"
+                      className={`${commonClass} cursor-not-allowed opacity-65`}
+                    >
+                      {buttonContent}
+                    </div>
+                  );
+                }
+
+                return (
+                  <motion.a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? "_blank" : undefined}
+                    rel={item.external ? "noopener noreferrer" : undefined}
+                    whileHover={
+                      reduceMotion ? undefined : { y: -3, x: 3 }
+                    }
+                    whileTap={
+                      reduceMotion ? undefined : { scale: 0.985 }
+                    }
+                    transition={{
+                      duration: 0.25,
+                      ease: "easeOut",
+                    }}
+                    className={`${commonClass} hover:border-purple-400/40 hover:bg-purple-500/[0.06] hover:shadow-[0_8px_35px_rgba(139,92,246,0.08)]`}
+                  >
+                    {buttonContent}
                   </motion.a>
                 );
               })}
@@ -259,7 +293,8 @@ export default function ContactSection() {
               </div>
 
               <p className="mt-5 text-center text-[11px] leading-5 text-white/30">
-                Your message will be prepared in your default email application.
+                Your default email application will open with your project
+                details ready to send.
               </p>
             </motion.form>
           </div>

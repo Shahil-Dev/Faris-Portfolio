@@ -93,19 +93,14 @@ function Brand({
 
       <span className="flex flex-col">
         <span className="text-[12px] font-semibold tracking-[0.19em] text-white">
-          FILM<span className="text-purple-400">.</span>STUDIO
+          FARISUL JIHAN
         </span>
-        <span className="mt-1 text-[10px] tracking-[0.2em] text-white/55">
-          REAL ESTATE VISUALS
-        </span>
+       
       </span>
     </a>
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Navbar                                                                    */
-/* -------------------------------------------------------------------------- */
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -159,8 +154,6 @@ export default function Navbar() {
       window.removeEventListener("resize", updateVisibility);
     };
   }, []);
-
-  /* Active section tracking ------------------------------------------------ */
   useEffect(() => {
     const sections = navLinks
       .map((link) => document.getElementById(link.id))
@@ -191,7 +184,6 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  /* Mobile panel: scroll lock, focus, Escape, focus trap ------------------- */
   useEffect(() => {
     if (!menuOpen) return;
 
