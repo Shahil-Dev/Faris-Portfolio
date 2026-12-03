@@ -1,7 +1,7 @@
 
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import {
   Clapperboard,
   Smartphone,
@@ -61,7 +61,7 @@ const services = [
   },
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
@@ -70,13 +70,20 @@ const containerVariants = {
   },
 };
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 45, filter: "blur(8px)" },
+const cardVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+    filter: "blur(8px)",
+  },
   visible: {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      duration: 0.75,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
@@ -93,6 +100,7 @@ export default function ServicesSection() {
         aria-hidden="true"
         className="pointer-events-none absolute -left-40 top-20 -z-10 h-[420px] w-[420px] rounded-full bg-purple-700/10 blur-[140px]"
       />
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[420px] w-[420px] rounded-full bg-orange-500/[0.07] blur-[140px]"
@@ -100,38 +108,36 @@ export default function ServicesSection() {
 
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
-   
-          <motion.div
-           initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
-           whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-           transition={{ duration: 0.7, ease: "easeOut" }}
-            className="mb-16 flex flex-col items-center justify-center gap-7 text-center md:mb-20"
->
-            <div className="mx-auto w-full text-center">
-               <div className="mb-5 flex items-center justify-center gap-3">
-               <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="mb-16 flex flex-col items-center justify-center gap-7 text-center md:mb-20"
+        >
+          <div className="mx-auto w-full text-center">
+            <div className="mb-5 flex items-center justify-center gap-3">
+              <span className="text-[10px] font-semibold tracking-[0.32em] text-orange-300 sm:text-xs">
                 SERVICES
               </span>
-               </div>
+            </div>
 
-                  <h2 className="text-4xl font-semibold tracking-[-0.055em] text-white sm:text-5xl md:text-6xl lg:text-6xl">
-                  Complete Creative{" "}
-                  <span className="bg-gradient-to-r from-purple-500 via-white to-orange-200 bg-clip-text text-transparent">
-                 Solutions.
-                 </span>
-                  </h2>
+            <h2 className="text-4xl font-semibold tracking-[-0.055em] text-white sm:text-5xl md:text-6xl lg:text-6xl">
+              Complete Creative{" "}
+              <span className="bg-gradient-to-r from-purple-500 via-white to-orange-200 bg-clip-text text-transparent">
+                Solutions.
+              </span>
+            </h2>
 
-                 <p
-                 style={{ textAlign: "center", marginInline: "auto" }}
-                  className="mt-6 block w-full max-w-xl text-sm leading-7 text-white/45 sm:text-base"
-                  >
-                  Every frame has a purpose. Every detail contributes to a visual
-                   experience that makes a property memorable.
-                  </p>
-                 </div>
-                </motion.div>
-
+            <p
+              style={{ textAlign: "center", marginInline: "auto" }}
+              className="mt-6 block w-full max-w-xl text-sm leading-7 text-white/45 sm:text-base"
+            >
+              Every frame has a purpose. Every detail contributes to a visual
+              experience that makes a property memorable.
+            </p>
+          </div>
+        </motion.div>
 
         {/* Service cards */}
         <motion.div
@@ -245,8 +251,6 @@ export default function ServicesSection() {
             );
           })}
         </motion.div>
-
-   
       </div>
     </section>
   );

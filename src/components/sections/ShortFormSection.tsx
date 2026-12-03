@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -7,6 +8,7 @@ import {
   useSpring,
   useTransform,
   type Variants,
+  type TargetAndTransition,
 } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -40,7 +42,7 @@ const shortFilms: ShortFilm[] = [
   },
   {
     id: 3,
-    video: "/media/Video/3.mp4", 
+    video: "/media/Video/3.mp4",
     title: "",
     description: "",
     gradient: "from-[#354d72] via-[#202c45] to-[#11131d]",
@@ -48,7 +50,7 @@ const shortFilms: ShortFilm[] = [
   },
   {
     id: 4,
-    video: "/media/Video/5.mp4", 
+    video: "/media/Video/5.mp4",
     title: "",
     description: "",
     gradient: "from-[#66513a] via-[#3b3029] to-[#17131a]",
@@ -59,8 +61,7 @@ const shortFilms: ShortFilm[] = [
 /* Shared easing — long expo-out. One curve, everywhere. */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/* Parent orchestrates the entrance; children inherit. This creates one
-   breathing ensemble instead of four cards each on their own clock. */
+/* Parent orchestrates the entrance; children inherit. */
 const gridVariants: Variants = {
   hidden: {},
   visible: {
@@ -71,8 +72,7 @@ const gridVariants: Variants = {
   },
 };
 
-/* Opacity + transform only — no filter:blur (that's the #1 AI-motion tell
-   and it forces raster re-generation across four cards). */
+/* Opacity + transform only. */
 const cardVariants: Variants = {
   hidden: { opacity: 0, y: 56, scale: 0.96 },
   visible: {
@@ -85,20 +85,21 @@ const cardVariants: Variants = {
 
 const eyebrowVariants: Variants = {
   hidden: { opacity: 0, y: 8 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: EASE },
+  },
 };
 
-/* One shared ambient float. Same curve, same distance — only the duration
-   differs slightly, so the four cards feel related, not random. */
-const floatVariants = (index: number): Variants => ({
-  animate: {
-    y: [0, -6, 0],
-    transition: {
-      duration: 6.5 + index * 0.4,
-      repeat: Infinity,
-      ease: "easeInOut",
-      delay: index * 0.25,
-    },
+/* Shared ambient float animation. */
+const floatVariants = (index: number): TargetAndTransition => ({
+  y: [0, -6, 0],
+  transition: {
+    duration: 6.5 + index * 0.4,
+    repeat: Infinity,
+    ease: "easeInOut",
+    delay: index * 0.25,
   },
 });
 
@@ -128,6 +129,7 @@ function FilmCard({
     damping: 24,
     mass: 0.5,
   });
+
   const springY = useSpring(mouseX, {
     stiffness: 180,
     damping: 24,
@@ -155,6 +157,7 @@ function FilmCard({
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
     const rect = cardRef.current.getBoundingClientRect();
+
     mouseX.set((event.clientX - rect.left) / rect.width - 0.5);
     mouseY.set((event.clientY - rect.top) / rect.height - 0.5);
   }
@@ -183,7 +186,7 @@ function FilmCard({
       >
         <motion.div
           style={tiltStyle}
-          animate={reducedMotion ? undefined : floatVariants(index).animate}
+          animate={reducedMotion ? undefined : floatVariants(index)}
           className="relative"
         >
           <div
@@ -201,7 +204,7 @@ function FilmCard({
               />
             )}
 
-            {/* Single, calm atmosphere — fades out while video is playing */}
+            {/* Single, calm atmosphere */}
             <motion.div
               aria-hidden="true"
               animate={
@@ -249,6 +252,7 @@ function FilmCard({
                 >
                   {film.scene}
                 </p>
+
                 <motion.div
                   aria-hidden="true"
                   initial={reducedMotion ? false : { scaleX: 0 }}
@@ -289,6 +293,7 @@ function FilmCard({
                       aria-hidden="true"
                     />
                   )}
+
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 rounded-full border border-white/30 opacity-0 transition-[transform,opacity] duration-700 group-hover/play:scale-150 group-hover/play:opacity-100 group-focus-visible/play:scale-150 group-focus-visible/play:opacity-100 motion-reduce:hidden ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -297,7 +302,7 @@ function FilmCard({
               </div>
             )}
 
-            {/* Light sweep — hover only, hidden while playing or under reduced motion */}
+            {/* Light sweep */}
             {!reducedMotion && !isPlaying && (
               <div
                 aria-hidden="true"
@@ -316,6 +321,7 @@ function FilmCard({
               {film.title}
             </h3>
           )}
+
           {film.description && (
             <p className="mt-3 text-[13px] leading-[1.8] text-white/55">
               {film.description}
@@ -355,6 +361,7 @@ export default function ShortFormSection() {
           transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-purple-600/[0.09] blur-[120px]"
         />
+
         <motion.div
           animate={
             shouldReduceMotion
