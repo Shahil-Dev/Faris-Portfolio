@@ -150,8 +150,7 @@ export default function LongFormSection() {
           <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:gap-x-9 lg:gap-y-14">
             {projects.map((project, index) => (
               <motion.article
-                key={project.number}
-                initial={reveal}
+              key={project.video}                initial={reveal}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
