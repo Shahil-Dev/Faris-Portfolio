@@ -20,7 +20,7 @@ const projects: Project[] = [
     title: "",
     category: "",
     description: "",
-    video: "/media/Video/1 (1).mov",
+    video: "https://drive.google.com/file/d/1eah50RXAlCIo00IN_wWKxjDHTZGfacYs/preview",
     thumbnail: "/media/Video/1-Cover.jpg",
   },
   {
@@ -28,7 +28,7 @@ const projects: Project[] = [
     title: "",
     category: "",
     description: "",
-    video: "/media/Video/2.mov",
+    video: "https://drive.google.com/file/d/1Seo_2OckaNeg5PDSV9Ib16wtLg-yrlX-/preview",
     thumbnail: "/media/Video/2-Cover.jpg",
   },
   {
@@ -36,7 +36,7 @@ const projects: Project[] = [
     title: "",
     category: "",
     description: "",
-    video: "/media/Video/3.mov",
+    video: "https://drive.google.com/file/d/1obNySO5_Mx41y1TUxfGk83Lci01-5C7f/preview",
     thumbnail: "/media/Video/3-Cover.jpg",
   },
   {
@@ -44,8 +44,7 @@ const projects: Project[] = [
     title: "",
     category: "",
     description: "",
-    video: "/media/Video/4.mov",
-    thumbnail: "/media/Video/4-Cover.jpg",
+    video: "https://drive.google.com/file/d/10utl9-ivixblW49uSZB7nJFGKdJ30-xo/preview",    thumbnail: "/media/Video/4-Cover.jpg",
   },
 ];
 
@@ -127,12 +126,15 @@ export default function LongFormSection() {
             }}
             className="mb-12 flex flex-col items-center text-center md:mb-16"
           >
-              <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
-            Long-form Form
-          </span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
+              Long-form
+            </span>
+
             <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-            Stories Worth {" "}
-              <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">Watching.</span>
+              Stories Worth{" "}
+              <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
+                Watching.
+              </span>
             </h2>
 
             <p className="mx-auto max-w-lg pt-6 text-center text-sm leading-6 text-white/50 sm:text-base">
@@ -145,7 +147,7 @@ export default function LongFormSection() {
           <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:gap-x-9 lg:gap-y-14">
             {projects.map((project, index) => (
               <motion.article
-                key={project.video}
+                key={`${index}-${project.video}`}
                 initial={reveal}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
@@ -163,12 +165,11 @@ export default function LongFormSection() {
                 <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10 bg-[#17131f] transition-colors duration-500 group-hover:border-purple-400/50">
                   <img
                     src={project.thumbnail}
-                    alt={`${project.title} thumbnail`}
+                    alt={`Long-form video ${index + 1} thumbnail`}
                     loading="lazy"
                     className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
 
-                  {/* Image Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-black/20" />
 
                   {/* Light Sweep */}
@@ -189,7 +190,6 @@ export default function LongFormSection() {
                     }}
                   />
 
-                  {/* Project Number */}
                   <span className="absolute left-5 top-5 z-[2] font-mono text-[11px] tracking-wider text-white/75">
                     {project.number}
                   </span>
@@ -198,7 +198,7 @@ export default function LongFormSection() {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
-                    aria-label={`Play ${project.title}`}
+                    aria-label={`Play video ${index + 1}`}
                     className="absolute inset-0 z-[3] flex items-center justify-center"
                   >
                     <motion.span
@@ -222,9 +222,6 @@ export default function LongFormSection() {
                       />
                     </motion.span>
                   </button>
-
-                  {/* Bottom Label */}
-                  
                 </div>
 
                 {/* Project Details */}
@@ -254,7 +251,7 @@ export default function LongFormSection() {
           onClick={() => setSelectedProject(null)}
           role="dialog"
           aria-modal="true"
-          aria-label={`Playing ${selectedProject.title}`}
+          aria-label="Video player"
         >
           <motion.div
             initial={
@@ -269,17 +266,7 @@ export default function LongFormSection() {
             className="relative w-full max-w-5xl"
           >
             {/* Player Header */}
-            <div className="mx-auto mb-4 flex w-full max-w-4xl items-center justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-purple-300">
-                  {selectedProject.category}
-                </p>
-
-                <h3 className="mt-1 text-lg font-medium text-white sm:text-xl">
-                  {selectedProject.title}
-                </h3>
-              </div>
-
+            <div className="mx-auto mb-4 flex w-full max-w-4xl items-center justify-end gap-4">
               <button
                 type="button"
                 onClick={() => setSelectedProject(null)}
@@ -290,21 +277,18 @@ export default function LongFormSection() {
               </button>
             </div>
 
-            {/* Smaller Centered Video Player */}
-            <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-white/10 bg-black shadow-[0_20px_100px_rgba(139,92,246,0.12)]">
-              <video
+            {/* Google Drive Embed Player */}
+            <div className="mx-auto aspect-video w-full max-w-4xl overflow-hidden rounded-xl border border-white/10 bg-black shadow-[0_20px_100px_rgba(139,92,246,0.12)]">
+              <iframe
                 key={selectedProject.video}
                 src={selectedProject.video}
-                poster={selectedProject.thumbnail}
-                controls
-                autoPlay
-                playsInline
-                preload="metadata"
-                className="block h-auto max-h-[70vh] w-full object-cover"
+                title="Long-form real estate video"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                loading="eager"
+                className="h-full w-full border-0"
               />
             </div>
-
-          
           </motion.div>
         </div>
       )}
