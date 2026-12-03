@@ -444,8 +444,7 @@ export default function HeroWorkspace() {
             ref={footerRef}
             className="relative flex w-full shrink-0 items-center justify-between overflow-hidden px-1.5 pt-3 text-[10px] tracking-[0.15em] text-white/20"
           >
-            <span>Creative Workspace</span>
-            <span>Real Estate Film Production</span>
+           
           </div>
         </div>
       </div>
