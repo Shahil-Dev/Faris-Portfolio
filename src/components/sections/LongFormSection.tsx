@@ -130,7 +130,7 @@ export default function LongFormSection() {
             className="mb-12 flex flex-col items-center text-center md:mb-16"
           >
             <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
-              Long Form video
+              Long Form 
             </span>
 
             <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">

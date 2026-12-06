@@ -35,7 +35,7 @@ const workflow = [
     title: "Precision Editing",
     subtitle: "REFINE & ENHANCE",
     description:
-      "Every frame receives thoughtful attention through precise editing, transitions, sound design, and color grading. The goal is a cohesive cinematic experience without unnecessary distractions.",
+      "Every frame receives thoughtful attention through precise editing, transitions, sound design, and color grading. The goal is a cinematic experience without  distractions.",
     details: ["Precision Cuts", "Sound Design", "Color Grading"],
     icon: SlidersHorizontal,
     accent: "#93c5fd",
@@ -140,7 +140,7 @@ export default function WorkflowSection() {
     >
       The Creative{" "}
       <span className="bg-gradient-to-r from-purple-400 via-white to-orange-200 bg-clip-text text-transparent">
-        Matter.
+        Matter
       </span>
     </motion.h2>
   </div>
@@ -201,10 +201,7 @@ export default function WorkflowSection() {
                       style={{ color: step.accent }}
                     />
 
-                    <span
-                      className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#0a090d]"
-                      style={{ backgroundColor: step.accent }}
-                    />
+                    
                   </div>
 
                   <div className="mb-5 flex items-center gap-3">
