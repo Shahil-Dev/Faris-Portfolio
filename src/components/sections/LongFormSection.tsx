@@ -24,7 +24,7 @@ const projects: Project[] = [
       "radial-gradient(ellipse at 65% 25%, rgba(139,92,246,0.35), transparent 48%), linear-gradient(135deg, #21172d, #101015 65%, #2a1712)",
     thumbnail: "/media/Video/1-Cover.jpg",
     video:
-      "https://drive.google.com/file/d/1eah50RXAlCIo00IN_wWKxjDHTZGfacYs/preview",
+      "https://www.youtube-nocookie.com/embed/mKn5_Tud8hw?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&cc_load_policy=0",
   },
   {
     number: "",
@@ -35,7 +35,7 @@ const projects: Project[] = [
       "radial-gradient(ellipse at 30% 35%, rgba(255,118,40,0.24), transparent 48%), linear-gradient(135deg, #261b18, #111116 65%, #21152b)",
     thumbnail: "/media/Video/2-Cover.jpg",
     video:
-      "https://drive.google.com/file/d/1Seo_2OckaNeg5PDSV9Ib16wtLg-yrlX-/preview",
+      "https://www.youtube-nocookie.com/embed/Vx317GSFKyE?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&cc_load_policy=0",
   },
   {
     number: "",
@@ -46,7 +46,7 @@ const projects: Project[] = [
       "radial-gradient(ellipse at 70% 30%, rgba(139,92,246,0.3), transparent 48%), linear-gradient(135deg, #17152b, #101015 65%, #252019)",
     thumbnail: "/media/Video/3-Cover.jpg",
     video:
-      "https://drive.google.com/file/d/1obNySO5_Mx41y1TUxfGk83Lci01-5C7f/preview",
+      "https://www.youtube-nocookie.com/embed/IzuGkHcBMV0?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&cc_load_policy=0",
   },
   {
     number: "",
@@ -57,7 +57,7 @@ const projects: Project[] = [
       "radial-gradient(ellipse at 40% 25%, rgba(255,118,40,0.22), transparent 48%), linear-gradient(135deg, #291b19, #111116 65%, #1d1629)",
     thumbnail: "/media/Video/4-Cover.jpg",
     video:
-      "https://drive.google.com/file/d/10utl9-ivixblW49uSZB7nJFGKdJ30-xo/preview",
+      "https://www.youtube-nocookie.com/embed/QYsPpoBjAhc?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&cc_load_policy=0",
   },
 ];
 
@@ -130,7 +130,7 @@ export default function LongFormSection() {
             className="mb-12 flex flex-col items-center text-center md:mb-16"
           >
             <span className="text-[10px] font-semibold uppercase tracking-[0.28em] text-orange-300/90 sm:text-xs">
-              Long Form 
+              Long Form
             </span>
 
             <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
@@ -150,7 +150,8 @@ export default function LongFormSection() {
           <div className="grid grid-cols-1 gap-x-7 gap-y-12 md:grid-cols-2 lg:gap-x-9 lg:gap-y-14">
             {projects.map((project, index) => (
               <motion.article
-              key={project.video}                initial={reveal}
+                key={project.video}
+                initial={reveal}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{
@@ -250,9 +251,11 @@ export default function LongFormSection() {
                 key={selectedProject.video}
                 src={selectedProject.video}
                 title={selectedProject.title}
-                className="h-full w-full"
-                allow="autoplay; fullscreen; picture-in-picture"
-                allowFullScreen
+                className="h-full w-full pointer-events-none"
+                style={{ border: 0 }}
+                allow="autoplay; encrypted-media"
+                referrerPolicy="strict-origin-when-cross-origin"
+                tabIndex={-1}
               />
             </div>
           </div>
